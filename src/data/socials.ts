@@ -9,7 +9,7 @@ export interface SocialLink {
 }
 
 export const SOCIALS: SocialLink[] = [
-  { platform: 'YouTube', label: 'YouTube', url: '', icon: 'youtube' },
+  { platform: 'YouTube', label: 'YouTube', url: 'https://www.youtube.com/@DemonCuts4', icon: 'youtube' },
   { platform: 'X', label: 'X / Twitter', url: '', icon: 'x' },
   { platform: 'Instagram', label: 'Instagram', url: '', icon: 'instagram' },
   { platform: 'Discord', label: 'Discord', url: '', icon: 'discord' },
