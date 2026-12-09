@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // Relative base so the built site works at any path: domain root,
+  // a GitHub Pages subpath, or a subfolder on shared hosting.
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2020',

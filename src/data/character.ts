@@ -43,12 +43,16 @@ export const IDENTITY: CharacterIdentity = {
 /**
  * Replace the files in `public/assets/` with your own artwork.
  * Keep the file names identical and the site will pick them up automatically.
+ * Paths are resolved against the deployment base, so they keep working when the
+ * site is served from a subpath such as GitHub Pages.
  */
+const ASSET_BASE = `${import.meta.env.BASE_URL}assets/`;
+
 export const ARTWORK: Artwork = {
-  banner: '/assets/demon-cuts-banner.jpg',
-  character: '/assets/demon-cuts-character.jpg',
-  logo: '/assets/demon-cuts-logo.jpg',
-  emblem: '/assets/demon-cuts-logo.jpg',
+  banner: `${ASSET_BASE}demon-cuts-banner.jpg`,
+  character: `${ASSET_BASE}demon-cuts-character.jpg`,
+  logo: `${ASSET_BASE}demon-cuts-logo.jpg`,
+  emblem: `${ASSET_BASE}demon-cuts-logo.jpg`,
 };
 
 export const HERO = {
