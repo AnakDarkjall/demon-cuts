@@ -31,7 +31,7 @@ export const CHANNEL: ChannelInfo = {
   subtitle: 'VIDEO EDITS & CLIPS',
   description:
     'The editing desk behind the codename. Cuts, clips, and sequences cut to a single standard — every frame earns its place.',
-  youtubeUrl: 'www.youtube.com/@DemonCuts4',
+  youtubeUrl: 'https://www.youtube.com/@DemonCuts4',
   subscribeLabel: 'Subscribe on YouTube',
 };
 
