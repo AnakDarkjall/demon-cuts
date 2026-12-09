@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #09090b;
+  --color-surface: #111116;
+  --color-surface-2: #19151b;
+  --color-crimson: #d7193f;
+  --color-crimson-bright: #e6395a;
+  --color-crimson-deep: #7d1029;
+  --color-burgundy: #310b18;
+  --color-silver: #c6c6cc;
+  --color-muted: #89858d;
+  --color-ink: #f2eff2;
+
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    --obsidian: #09090b;
+    --surface: #111116;
+    --surface-2: #19151b;
+    --crimson: #d7193f;
+    --crimson-bright: #e6395a;
+    --crimson-deep: #7d1029;
+    --burgundy: #310b18;
+    --silver: #c6c6cc;
+    --muted: #89858d;
+    --ink: #f2eff2;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: var(--obsidian);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--obsidian);
+    color: var(--ink);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--crimson);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--obsidian);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a242b;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--crimson-deep);
+  }
+}
+
+/* ── Decorative primitives ─────────────────────────────────────────── */
+
+.hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 198, 204, 0.22) 22%,
+    rgba(215, 25, 63, 0.55) 50%,
+    rgba(198, 198, 204, 0.22) 78%,
+    transparent 100%
+  );
+}
+
+.hairline-left {
+  background: linear-gradient(90deg, rgba(215, 25, 63, 0.7), rgba(198, 198, 204, 0.14) 60%, transparent);
+}
+
+.frame {
+  position: relative;
+  border: 1px solid rgba(198, 198, 204, 0.12);
+  background: linear-gradient(180deg, rgba(25, 21, 27, 0.72) 0%, rgba(17, 17, 22, 0.72) 100%);
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  transition: border-color 400ms var(--ease-cinematic);
+}
+
+.frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--crimson);
+  border-left: 1px solid var(--crimson);
+}
+
+.frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid var(--crimson);
+  border-bottom: 1px solid var(--crimson);
+}
+
+.panel {
+  border: 1px solid rgba(198, 198, 204, 0.1);
+  background: linear-gradient(160deg, rgba(25, 21, 27, 0.9) 0%, rgba(9, 9, 11, 0.9) 100%);
+}
+
+.panel-hover {
+  transition:
+    border-color 400ms var(--ease-cinematic),
+    background-color 400ms var(--ease-cinematic),
+    transform 400ms var(--ease-cinematic);
+}
+
+.panel-hover:hover {
+  border-color: rgba(215, 25, 63, 0.45);
+}
+
+.grain {
+  background-image: radial-gradient(rgba(242, 239, 242, 0.06) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+.vignette {
+  background: radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(9, 9, 11, 0.92) 100%);
+}
+
+.redact {
+  background: repeating-linear-gradient(
+    -45deg,
+    #1b171d 0px,
+    #1b171d 5px,
+    #241c22 5px,
+    #241c22 10px
+  );
+}
+
+.filmstrip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(198, 198, 204, 0.16) 0px,
+    rgba(198, 198, 204, 0.16) 10px,
+    transparent 10px,
+    transparent 26px
+  );
+}
+
+.scanline {
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(242, 239, 242, 0.045) 0px,
+    rgba(242, 239, 242, 0.045) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.crimson-glow {
+  box-shadow: 0 0 60px -18px rgba(215, 25, 63, 0.55);
+}
+
+.text-glow {
+  text-shadow: 0 0 28px rgba(215, 25, 63, 0.35);
+}
+
+.mask-fade-b {
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.mask-fade-edges {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* ── Hero sizing ───────────────────────────────────────────────────── */
+
+.hero-title {
+  font-size: clamp(2.9rem, 11vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+}
+
+/* Short laptop viewports: keep the whole hero inside the fold. */
+@media (max-height: 880px) and (min-width: 1024px) {
+  .hero-section {
+    padding-top: 5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.6rem, 14vh, 6.5rem);
+  }
+
+  .hero-rule {
+    margin-top: 1.5rem;
+  }
+
+  .hero-lead {
+    margin-top: 1.5rem;
+  }
+
+  .hero-ctas {
+    margin-top: 1.75rem;
+  }
+}
+
+/* ── Motion ────────────────────────────────────────────────────────── */
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.55;
+  }
+  43% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  79% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 7s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 60s linear infinite;
+}
+
+.animate-flicker {
+  animation: flicker 6s steps(1, end) infinite;
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: wave 1.6s ease-in-out infinite;
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .wave-bar {
+    animation: none !important;
+    transform: scaleY(0.6) !important;
+  }
+}
